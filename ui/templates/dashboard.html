@@ -1,0 +1,17 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+{{if .D.NoStart}}<section class="card"><h2>Start here</h2><ol><li>Write down the <a href="/standards">standard</a>: the signals that you want from every machine of one type.</li><li>Add the first <a href="/machines">machine</a> and map its values to the signals.</li><li>Compare each value with the machine's display, then set the machine live.</li></ol></section>{{end}}
+<div id="live" data-refresh="5">
+<div class="stats">
+<div class="stat{{if ne .D.Full .D.Live}} warn{{end}}"><strong>{{.D.Full}} / {{.D.Live}}</strong><span>live machines with all values</span></div>
+<div class="stat{{if .D.Missing}} bad{{end}}"><strong>{{.D.Missing}}</strong><span>values missing on live machines</span></div>
+<div class="stat"><strong>{{.D.Setup}}</strong><span><a href="/machines?status=setup">machines being set up</a></span></div>
+{{if .D.Failed}}<div class="stat bad"><strong>{{.D.Failed}}</strong><span>live machines with a failed comparison</span></div>{{end}}
+<div class="stat"><strong>{{if .D.Port}}{{.D.Clients}}{{else}}off{{end}}</strong><span>{{if .D.Port}}programs connected to the hub's OPC UA server{{else}}the hub's OPC UA server{{end}}</span></div>
+</div>
+<div class="board">{{range .D.Machines}}<section class="card {{.StatusKind}}"><h2><a href="/machines/{{.ID}}">{{.Label}}</a> {{badge .StatusKind .StatusText}}</h2>
+<p class="hint">{{.Maker}}{{if .Area}}, {{.Area}}{{end}}</p>
+{{if .Link.Problem}}<p class="notice bad">{{.Trouble}}</p>{{end}}
+<ul class="values">{{range .Rows}}{{if .Mapped}}<li><span>{{.Signal.Name}}</span><strong>{{if .Now.Usable}}{{.Show}}{{else}}no value{{end}}</strong></li>{{end}}{{end}}</ul></section>{{end}}</div>
+</div>
+{{end}}

@@ -1,0 +1,11 @@
+{{define "content"}}<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<p>One signal per line, copied from a spreadsheet or separated by commas: name, kind, unit, required, states, low, high, deadband, meaning. A signal that exists already is changed.</p>
+<pre>STATE,state,,yes,RUN|IDLE|STOP|FAULT|OFF,,,,What the machine does
+GOOD_PARTS,whole,pcs,yes,,,,,Good parts since the last reset
+SPINDLE_LOAD,number,%,no,,0,200,1,Load of the main spindle
+OIL_TEMP,number,°C,no,,-20,150,0.5,Hydraulic oil
+DOOR_CLOSED,bool,,no,,,,,Guard door
+PROGRAM,text,,no,,,,,Active program</pre>
+<p class="hint">Kinds: number, whole, bool, text, state.</p>
+{{textarea .D.F "list" "List" "required"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>{{end}}

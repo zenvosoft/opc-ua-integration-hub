@@ -1,0 +1,8 @@
+{{define "content"}}{{$r := .D.Row}}<section class="card"><h1>Compare {{$r.Signal.Name}} of {{.D.Machine.Code}}</h1>
+<p>Go to the machine, read the value on its own display and enter it here. {{$r.Signal.Description}}</p>
+<div class="stats"><div class="stat"><strong>{{if $r.Now.Usable}}{{$r.Show}}{{else}}no value{{end}}</strong><span>in the hub, since {{datetime $r.Now.Since}}</span></div><div class="stat"><strong>{{$r.Now.Raw}}</strong><span>as the machine sends it</span></div></div>
+{{if not $r.Now.Usable}}<p class="notice bad">There is nothing to compare. {{$r.Now.Problem}}</p>{{end}}
+<form method="post" action="/mappings/{{$r.Map.ID}}/compare">{{csrf $}}{{formerror .D.F}}<div class="form-grid">
+{{if .D.States}}{{choose .D.F "shown" "What the display shows, in the words of the standard" .D.States "required"}}{{else if $r.Signal.Numeric}}{{input .D.F "shown" "Number on the display" "number" "step=any" "required"}}{{if .D.Units}}{{choose .D.F "unit" "Unit on the display" .D.Units}}{{end}}{{input .D.F "tolerance" "Allowed difference, in the same unit" "number" "step=any" "min=0"}}{{else}}{{input .D.F "shown" "Text on the display" "text" "required"}}{{end}}</div>
+<div class="actions"><button type="submit">Record</button><a class="button ghost" href="/machines/{{.D.Machine.ID}}">Cancel</a></div></form>
+<p class="hint">Choose a moment at which the value stands still. The result is recorded in either case.</p></section>{{end}}

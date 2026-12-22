@@ -1,0 +1,6 @@
+{{define "history"}}<section class="card"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "quality"}}{{if not .Now.ID}}{{badge "info" "No value yet"}}{{else if eq .Now.Quality "good"}}{{badge "good" "Good"}}{{else if eq .Now.Quality "uncertain"}}{{badge "warn" "Uncertain"}} {{.Now.Problem}}{{else}}{{badge "bad" "Bad"}} {{.Now.Problem}}{{end}}{{end}}
+
+{{define "standardstatus"}}{{if eq .Status "draft"}}{{badge "info" "Draft"}}{{else if eq .Status "released"}}{{badge "good" "Released"}}{{else}}{{badge "muted" "Replaced or retired"}}{{end}}{{end}}

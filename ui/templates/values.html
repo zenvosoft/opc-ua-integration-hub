@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Values of live machines</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/values">{{choose .D.F "signal" "Signal" .D.Signals}}{{input .D.F "area" "Area" "text"}}{{input .D.F "q" "Machine or vendor" "search"}}<button type="submit">Show</button></form>
+<div id="values" data-refresh="10"><div class="table-wrap"><table><thead><tr><th>Signal</th><th>Machine</th><th>Vendor and model</th><th>Area</th><th class="num">Value</th><th class="num">As the vendor sends it</th><th>Since</th><th>Quality</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/history?machine={{.Machine.ID}}&amp;signal={{.Signal.Name}}">{{.Signal.Name}}</a></td><td><a href="/machines/{{.Machine.ID}}">{{.Machine.Label}}</a></td><td>{{.Machine.Maker}}</td><td>{{.Machine.Area}}</td><td class="num"><strong>{{.Show}}</strong></td><td class="num hint">{{.Now.Raw}}</td><td>{{datetime .Now.Since}}</td><td>{{template "quality" .}}</td></tr>{{else}}<tr><td colspan="8" class="empty">No live machine offers such a value.</td></tr>{{end}}</tbody></table></div></div>{{pager .D.Pager}}
+{{end}}

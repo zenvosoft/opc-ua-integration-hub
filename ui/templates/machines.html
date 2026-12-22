@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Machines</h1>{{if can $ "supervisor"}}<a class="button" href="/machines/new">Add machine</a>{{end}}</div>
+<form class="filters" method="get" action="/machines">{{input .D.F "q" "Search" "search"}}{{choose .D.F "status" "Status, empty = all in use" .D.Statuses}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Machine</th><th>Vendor and model</th><th>Area</th><th>Standard</th><th class="num">Mapped</th><th class="num">With value</th><th class="num">Compared</th><th>Status</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a href="/machines/{{.ID}}">{{.Label}}</a></td><td>{{.Maker}}</td><td>{{.Area}}</td><td><a href="/standards/{{.StandardID}}">{{.Standard.Label}}</a>{{if .Newer}}<br><span class="hint">newer revision released</span>{{end}}</td><td class="num">{{.Mapped}} / {{len .Rows}}</td><td class="num">{{.Good}}</td><td class="num">{{.Checked}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>{{else}}<tr><td colspan="8" class="empty">No machines found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

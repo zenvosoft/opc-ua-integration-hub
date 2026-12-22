@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Standards</h1>{{if can $ "supervisor"}}<a class="button" href="/standards/new">Add standard</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Standard</th><th>Name</th><th class="num">Signals</th><th class="num">Required</th><th class="num">Machines</th><th>Released</th><th>Status</th></tr></thead><tbody>{{range .D}}<tr><td><a href="/standards/{{.ID}}">{{.Label}}</a></td><td>{{.Name}}</td><td class="num">{{.Signals}}</td><td class="num">{{.Required}}</td><td class="num">{{.Machines}}</td><td>{{date .ReleasedAt}} {{.ReleasedBy}}</td><td>{{template "standardstatus" .Standard}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No standards yet.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">A standard is the list of signals that all machines of one type deliver, whoever built them. A released standard does not change any more. Changes make a new revision, and each machine is moved to it when it suits you.</p>
+{{end}}

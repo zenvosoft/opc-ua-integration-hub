@@ -1,0 +1,7 @@
+{{define "content"}}<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}<div class="form-grid">
+{{input .D.F "code" "Code, used by all receivers" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "maxlength=100"}}{{input .D.F "vendor" "Vendor" "text" "maxlength=60"}}{{input .D.F "model" "Model or control" "text" "maxlength=60"}}{{input .D.F "area" "Area or line" "text" "maxlength=60"}}
+{{if .D.New}}{{choose .D.F "standard_id" "Standard" .D.Standards "required"}}{{end}}{{choose .D.F "kind" "How values arrive" .D.Kinds "required"}}</div>
+{{if and .D.New (not .D.Standards)}}<p class="notice">There is no released standard yet. <a href="/standards">Write one first.</a></p>{{end}}
+<fieldset><legend>OPC UA server of the machine</legend><div class="form-grid">{{input .D.F "endpoint" "Address, such as opc.tcp://192.168.10.21:4840" "text" "maxlength=300"}}{{input .D.F "poll_sec" "Seconds between readings" "number" "min=0" "max=3600"}}{{input .D.F "timeout_ms" "Timeout, milliseconds" "number" "min=0" "max=15000"}}</div></fieldset>
+<fieldset><legend>Values sent to the API</legend>{{input .D.F "silence" "Values are lost after this many seconds without new ones, 0 = never" "number" "min=0" "max=86400"}}</fieldset>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>{{end}}

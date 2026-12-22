@@ -1,0 +1,4 @@
+{{define "content"}}<section class="card narrow left"><h1>Settings</h1><form method="post" action="/settings">{{csrf $}}{{formerror .D}}
+{{input .D "name" "Name of this hub" "text" "required" "maxlength=60"}}{{input .D "keep_days" "Days to keep readings" "number" "required" "min=1" "max=1100"}}{{input .D "port" "Port of the hub's own OPC UA server, 0 = off, usually 4840" "number" "min=0" "max=65535"}}
+<p class="hint">The OPC UA server offers live machines for reading, under Objects / Machines, without sign-in and without encryption. Everybody who can reach the port can read the values. It listens on the same address as this website.</p>
+<button type="submit">Save</button></form></section>{{end}}

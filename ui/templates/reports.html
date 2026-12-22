@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>Reports</h1>
+<form class="filters" method="get" action="/reports">{{formerror .D.F}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="page-head"><h2>What the machines did</h2><a class="button ghost" href="/reports/states.csv{{.D.Query}}">Export CSV</a></div>
+{{range .D.Usage}}<section class="card"><h2><a href="/history?machine={{.Machine.ID}}&amp;signal={{.Signal}}&amp;hours=168">{{.Machine.Label}}</a> <span class="hint">{{.Machine.Maker}}, {{.Signal}}</span></h2>{{range .States}}{{if .Time}}<div class="bar"><span class="bar-label">{{.State}}</span><span class="bar-track"><span class="bar-fill" style="width:{{printf "%.1f" .Percent}}%"></span></span><span class="bar-value">{{dur .Time}}, {{pct .Percent}}</span></div>{{end}}{{end}}</section>{{else}}<p class="empty">No machine has reported a state in this period.</p>{{end}}
+<p class="hint">Share = time in the state ÷ time with a known state × 100. The words are those of the standard, so machines of all vendors can be compared.</p>
+<div class="page-head"><h2>How complete the data is</h2><a class="button ghost" href="/reports/quality.csv{{.D.Query}}">Export CSV</a></div>
+<div class="table-wrap"><table><thead><tr><th>Machine</th><th>Vendor and model</th><th class="num">Signals</th><th class="num">Usable time</th><th class="num">Gaps</th><th>Weakest signal</th></tr></thead><tbody>{{range .D.Quality}}<tr><td><a href="/machines/{{.Machine.ID}}">{{.Machine.Label}}</a></td><td>{{.Machine.Maker}}</td><td class="num">{{.Signals}}</td><td class="num">{{if .Known}}{{pct .Percent}}{{end}}</td><td class="num">{{.Gaps}}</td><td>{{.Worst}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No machines in use.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Usable time = time with a usable value ÷ time since the first reading × 100, added up over the mapped signals. A gap begins when a signal turns from usable to bad. Times in which the hub was off count as gaps.</p>
+{{end}}
