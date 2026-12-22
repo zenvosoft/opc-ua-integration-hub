@@ -17,6 +17,7 @@
 fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem}
 pre{background:#eef1f4;padding:1rem;border-radius:8px;overflow:auto;margin:0}
 td.mono,li.mono{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+td.mono{min-width:9rem}
 .notice.good{background:var(--good-bg);color:var(--good)}
 .card>.bar{margin-bottom:.4rem}
 textarea[name=list]{font-family:ui-monospace,Consolas,monospace;min-height:14rem}
